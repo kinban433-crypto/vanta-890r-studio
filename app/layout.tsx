@@ -21,9 +21,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "VANTA 890 R — Naked Sport Studio",
+  title: "VANTA Moto — Motorcycle & Helmet Showroom, Casablanca",
   description:
-    "An editorial 3D studio showcase of the VANTA 890 R naked sport bike: 889 cc parallel twin, chromoly trellis chassis, TiN gold forks and four live colorways.",
+    "A Casablanca showroom for motorcycles from 49 to 1 198 cc and ECE 22.06 helmets: mopeds, scooters, trail, adventure, cruiser and the 890 R flagship, rendered live in 3D.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

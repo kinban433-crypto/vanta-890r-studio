@@ -58,7 +58,7 @@ export default function ProductSummary() {
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
               <a
-                href="#reserve"
+                href="#visit"
                 className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-6 py-3 font-mono text-[10px] uppercase tracking-[0.22em] text-void transition hover:bg-accent hover:text-white active:scale-[0.98] lg:min-w-[13.5rem]"
               >
                 Book a test ride

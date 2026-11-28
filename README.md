@@ -1,12 +1,13 @@
 # VANTA 890 R — Naked Sport Studio
 
-A single-page product showcase for the fictional **VANTA 890 R**, a 889 cc naked sport bike.
-The site is built like a Moroccan catalogue entry (category chip, presentation paragraph, quick
-specs, MAD price, `Fiche technique`) but staged as a dark editorial studio: one live 3D
-motorcycle, six studio photographs, and typography carrying the brand.
+A single-page showroom for **VANTA Moto**, a fictional motorcycle and helmet store in
+Casablanca. Nine motorcycles line the floor — a 49 cc moped up to a 1 198 cc tourer — with four
+ECE 22.06 helmets beside them, built like a Moroccan catalogue entry (category chips,
+presentation copy, MAD prices, `Fiche technique`) and staged as a dark editorial studio.
 
-The whole bike is rendered in-browser from a glTF model — no video, no image-sequence
-scroll trick. Paint and frame colourways are live material swaps on the same mesh.
+The flagship **VANTA 890 R** is rendered live in-browser from a glTF model — no video, no
+image-sequence scroll trick. Paint and frame colourways are live material swaps on the same
+mesh; the rest of the range is studio photography.
 
 > VANTA is a fictional marque. The model is CC0 studio artwork, the photography is concept
 > imagery of that same virtual bike, and `96 900 MAD` is an indicative price
@@ -46,13 +47,15 @@ Two config details worth knowing before you touch the build:
 
 `app/page.tsx` composes the sections in this order:
 
-1. `BikeScrollShowcase` — the 400vh sticky 3D stage (`#studio`)
-2. `ProductSummary` — name, presentation, quick specs, price, CTAs (`#product`)
-3. `StudioGallery` — six numbered frames (`#gallery`)
-4. Key metrics band
-5. Technical sheet, six spec groups (`#specifications`)
-6. Reservation form and studio details (`#reserve`)
-7. Footer with the concept disclaimer
+1. `BikeScrollShowcase` — the 400vh sticky 3D stage and flagship spotlight (`#studio`)
+2. `ProductSummary` — 890 R name, presentation, quick specs, price, CTAs (`#product`)
+3. `Showroom` — the filterable motorcycle catalogue (`#motorcycles`)
+4. `HelmetRange` — four helmets with fitment and certification (`#helmets`)
+5. `StudioGallery` — six numbered frames of the flagship (`#gallery`)
+6. Key metrics band
+7. Technical sheet, six spec groups (`#specifications`)
+8. Visit form and showroom details (`#visit`)
+9. Footer with the concept disclaimer
 
 ## How the 3D stage works
 
@@ -133,6 +136,13 @@ To use real photography, replace the six files with the same names and aspect ra
 roughly 1600×1200 or larger), then update the matching `caption` and `alt` — the layout does
 not need other changes. Adding or removing a frame means also editing the `Gallery (6)` label
 and the count in the section copy.
+
+The showroom and helmet cards use a second set of stills in `assets/catalogue/`
+(`moped-50`, `scooter-125`, `city-125`, `trail-300`, `naked-400`, `adventure-650`,
+`cruiser-700`, `touring-1200`, plus four `helmet-*` frames). They are imported by
+`lib/catalogue.ts`, which is the single place to edit a model's name, engine size, power,
+weight, licence, price and copy. The flagship card reuses
+`assets/gallery/studio-three-quarter.jpg`.
 
 ## The 3D model
 

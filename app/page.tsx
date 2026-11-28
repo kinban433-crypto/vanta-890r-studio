@@ -1,6 +1,9 @@
 import BikeScrollShowcase from "@/components/BikeScrollShowcase";
+import HelmetRange from "@/components/HelmetRange";
 import ProductSummary from "@/components/ProductSummary";
 import ReservationForm from "@/components/ReservationForm";
+import Showroom from "@/components/Showroom";
+import ShowroomHeader from "@/components/ShowroomHeader";
 import StudioGallery from "@/components/StudioGallery";
 
 const KEY_METRICS = [
@@ -112,9 +115,15 @@ const SPEC_GROUPS = [
 export default function HomePage() {
   return (
     <main className="flex-1">
+      <ShowroomHeader />
+
       <BikeScrollShowcase />
 
       <ProductSummary />
+
+      <Showroom />
+
+      <HelmetRange />
 
       <StudioGallery />
 
@@ -223,29 +232,38 @@ export default function HomePage() {
       </section>
 
       {/* Reservation */}
-      <section id="reserve" aria-labelledby="reserve-title" className="border-t border-white/10 bg-panel">
+      <section id="visit" aria-labelledby="visit-title" className="border-t border-white/10 bg-panel">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 sm:px-10 sm:py-32 lg:grid-cols-[0.85fr_1fr] lg:gap-16">
           <div className="lg:pt-2">
-            <p className="eyebrow text-blue-400">Reserve / test ride</p>
-            <h2 id="reserve-title" className="type-display mt-4">
-              Book the
+            <p className="eyebrow text-blue-400">Visit / test ride</p>
+            <h2 id="visit-title" className="type-display mt-4">
+              Visit the
               <br />
-              studio.
+              showroom.
             </h2>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/65">
-              Forty-five minutes, one bike, no sales floor. Choose a colorway in advance and the
-              studio team will have it staged when you arrive.
+              Forty-five minutes, as many bikes as you like. Tell us your licence and budget in
+              advance and we will have three machines and a helmet in your size staged when you
+              arrive.
             </p>
 
             <dl className="mt-10 space-y-5 border-t border-white/10 pt-8">
               <div>
                 <dt className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/50">
-                  Studio
+                  Showroom
                 </dt>
                 <dd className="mt-1.5 text-sm text-white/80">
                   14 Atelier Lane, Casablanca
                   <br />
-                  Open Tuesday to Saturday
+                  Tuesday to Saturday · 9:00–19:00
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/50">
+                  On the floor
+                </dt>
+                <dd className="mt-1.5 text-sm text-white/80">
+                  49 to 1 198 cc · helmets XS to XXL
                 </dd>
               </div>
               <div>
@@ -261,7 +279,7 @@ export default function HomePage() {
                   Included
                 </dt>
                 <dd className="mt-1.5 text-sm text-white/80">
-                  Fitting, static walk-around, 20 km road loop
+                  Licence check, helmet fitting, 20 km road loop
                 </dd>
               </div>
             </dl>
@@ -275,16 +293,16 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-10">
           <div className="flex items-baseline gap-3">
             <span className="font-display text-sm font-semibold tracking-[0.22em] text-white">
-              VANTA
+              VANTA MOTO
             </span>
             <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/45">
-              890 R
+              Casablanca
             </span>
           </div>
           <p className="max-w-md text-[11px] leading-relaxed text-white/45">
-            Concept showcase. VANTA is a fictional marque; the motorcycle geometry is CC0 studio
-            artwork, normalized in-browser and rendered live with WebGL. Photography is staged
-            concept imagery of the same virtual bike. Prices are indicative.
+            Concept showroom. VANTA is a fictional marque; models, prices and helmet
+            certifications are indicative. The 890 R geometry is CC0 studio artwork, normalized
+            in-browser and rendered live with WebGL; every photograph is staged concept imagery.
           </p>
           <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/40">
             © 2026

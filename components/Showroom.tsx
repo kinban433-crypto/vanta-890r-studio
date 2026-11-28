@@ -1,0 +1,162 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+
+import {
+  MOTORCYCLES,
+  PRICE_NOTE,
+  SEGMENTS,
+  formatMAD,
+  type SegmentKey,
+} from "@/lib/catalogue";
+
+type Filter = SegmentKey | "all";
+
+export default function Showroom() {
+  const [filter, setFilter] = useState<Filter>("all");
+
+  const bikes =
+    filter === "all" ? MOTORCYCLES : MOTORCYCLES.filter((bike) => bike.segmentKey === filter);
+
+  return (
+    <section
+      id="motorcycles"
+      aria-labelledby="motorcycles-title"
+      className="border-t border-white/10 bg-void"
+    >
+      <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
+        <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
+          <div>
+            <p className="eyebrow text-blue-400">Motorcycles</p>
+            <h2 id="motorcycles-title" className="type-display mt-4">
+              Nine machines,
+              <br />
+              49 to 1 198 cc.
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-white/60">
+            One floor, the whole licence ladder. Mopeds and commuters at the front, the flagship
+            and a 1200 tourer at the back. Every bike is registered, plated and ready for a
+            road test from the showroom.
+          </p>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            role="group"
+            aria-label="Filter motorcycles by engine size"
+            className="flex flex-wrap gap-2"
+          >
+            {SEGMENTS.map((segment) => {
+              const active = filter === segment.key;
+              return (
+                <button
+                  key={segment.key}
+                  type="button"
+                  onClick={() => setFilter(segment.key)}
+                  aria-pressed={active}
+                  className={`min-h-9 rounded-full border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] transition active:scale-[0.98] ${
+                    active
+                      ? "border-blue-500 bg-blue-600 text-white"
+                      : "border-white/15 text-white/60 hover:border-white/40 hover:text-white"
+                  }`}
+                >
+                  {segment.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <p
+            aria-live="polite"
+            className="font-mono text-[10px] uppercase tracking-[0.22em] tabular-nums text-white/45"
+          >
+            {bikes.length} {bikes.length === 1 ? "model" : "models"} in stock
+          </p>
+        </div>
+
+        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {bikes.map((bike) => (
+            <li key={bike.slug}>
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-raised transition-colors duration-300 hover:border-white/25">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#0e1117]">
+                  <Image
+                    src={bike.image}
+                    alt={bike.alt}
+                    fill
+                    placeholder="blur"
+                    sizes="(min-width: 1024px) 360px, (min-width: 640px) 48vw, 100vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                  <div className="absolute left-3 top-3 flex flex-wrap gap-2">
+                    <span className="rounded-full border border-white/20 bg-black/65 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-white/80 backdrop-blur-md">
+                      {bike.segment}
+                    </span>
+                    {bike.flagship ? (
+                      <span className="rounded-full bg-blue-600 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-white">
+                        Flagship
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
+
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="font-display text-lg font-medium tracking-tight text-white">
+                      {bike.name}
+                    </h3>
+                    <span className="font-mono text-[10px] tabular-nums tracking-[0.18em] text-white/40">
+                      {bike.cc} cc
+                    </span>
+                  </div>
+
+                  <p className="mt-2 text-xs leading-relaxed text-white/50">{bike.blurb}</p>
+
+                  <dl className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/[0.07] pt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">
+                    <div className="flex gap-1.5">
+                      <dt className="text-white/40">Power</dt>
+                      <dd className="tabular-nums text-white/80">{bike.power}</dd>
+                    </div>
+                    <div className="flex gap-1.5">
+                      <dt className="text-white/40">Weight</dt>
+                      <dd className="tabular-nums text-white/80">{bike.weight}</dd>
+                    </div>
+                    <div className="flex gap-1.5">
+                      <dt className="text-white/40">Licence</dt>
+                      <dd className="text-white/80">{bike.licence}</dd>
+                    </div>
+                  </dl>
+
+                  <div className="mt-auto flex items-end justify-between gap-4 border-t border-white/[0.07] pt-4">
+                    <div>
+                      <p className="font-mono text-base font-medium tabular-nums leading-none tracking-tight text-white">
+                        {formatMAD(bike.price)}
+                        <span className="ml-1.5 align-baseline font-mono text-[9px] uppercase tracking-[0.16em] text-white/50">
+                          MAD
+                        </span>
+                      </p>
+                      <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">
+                        {PRICE_NOTE}
+                      </p>
+                    </div>
+                    <a
+                      href="#visit"
+                      className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-full border border-white/20 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/75 transition hover:border-white/60 hover:text-white active:scale-[0.98]"
+                    >
+                      View in store
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-8 border-t border-white/10 pt-6 font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-white/40">
+          Stock changes weekly · Financing 12–48 months · Trade-in valuation on the day
+        </p>
+      </div>
+    </section>
+  );
+}

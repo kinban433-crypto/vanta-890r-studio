@@ -26,6 +26,11 @@
     scroll-behavior: smooth;
   }
 
+  /* Keep anchored sections clear of the sticky showroom header. */
+  section[id] {
+    scroll-margin-top: 3.5rem;
+  }
+
   body {
     background-color: var(--color-void);
     color: var(--color-ink);

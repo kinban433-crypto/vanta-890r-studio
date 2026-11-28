@@ -70,7 +70,7 @@ const SCROLL_CHAPTERS: ScrollChapter[] = [
   {
     id: "hero",
     index: "01",
-    eyebrow: "01 / Studio view",
+    eyebrow: "01 / Flagship · 890 R",
     heading: "Pure naked architecture.",
     description:
       "Nothing to hide behind. A compact 890 twin, a chromoly lattice and hand-finished bodywork, staged under a single overhead softbox.",
@@ -767,35 +767,35 @@ export default function BikeScrollShowcase({ modelUrl = MODEL_URL }: { modelUrl?
                 VANTA
               </span>
               <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">
-                890 R
+                MOTO
               </span>
             </div>
             <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.34em] text-white/45">
-              Naked sport · studio edition
+              Motorcycles & helmets · Casablanca
             </p>
           </div>
 
           <nav className="pointer-events-auto hidden items-center gap-7 font-mono text-[10px] uppercase tracking-[0.22em] text-white/60 sm:flex">
             <button
               type="button"
-              onClick={() => scrollToSection("#gallery")}
+              onClick={() => scrollToSection("#motorcycles")}
               className="transition hover:text-white"
             >
-              Gallery
+              Motorcycles
             </button>
             <button
               type="button"
-              onClick={() => scrollToSection("#specifications")}
+              onClick={() => scrollToSection("#helmets")}
               className="transition hover:text-white"
             >
-              Specifications
+              Helmets
             </button>
             <button
               type="button"
-              onClick={() => scrollToSection("#reserve")}
+              onClick={() => scrollToSection("#visit")}
               className="rounded-full border border-white/20 px-4 py-2 text-white/80 transition hover:border-white/60 hover:text-white"
             >
-              Reserve
+              Visit
             </button>
           </nav>
         </div>

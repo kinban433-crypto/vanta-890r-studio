@@ -69,17 +69,17 @@ export default function StudioGallery() {
     >
       <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
         <div>
-          <p className="eyebrow text-blue-400">Gallery</p>
+          <p className="eyebrow text-blue-400">Flagship / 890 R</p>
           <h2 id="gallery-title" className="type-display mt-4">
-            Every surface,
+            The flagship,
             <br />
             on the record.
           </h2>
         </div>
         <div className="max-w-sm">
           <p className="text-sm leading-relaxed text-white/60">
-            Six frames from one studio session: the same bike, the same light, no retouching on
-            panel gaps or welds.
+            Six frames of the 890 R from one studio session: the same bike, the same light, no
+            retouching on panel gaps or welds.
           </p>
           <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.24em] text-white/45">
             Gallery (6) · Photography — Marco

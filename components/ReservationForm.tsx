@@ -108,10 +108,10 @@ export default function ReservationForm() {
           Request received
         </span>
         <h3 className="mt-4 font-display text-2xl font-medium text-white">
-          See you at the studio, {values.name.trim().split(" ")[0]}.
+          See you at the showroom, {values.name.trim().split(" ")[0]}.
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-white/60">
-          A reservation specialist will confirm your slot for{" "}
+          A showroom specialist will confirm your slot for{" "}
           <span className="text-white/90">{formattedDate}</span> by email within one business
           day.
         </p>
@@ -232,7 +232,7 @@ export default function ReservationForm() {
             id="reservation-notes"
             name="notes"
             rows={3}
-            placeholder="License class, preferred time, colorway you would like to see…"
+            placeholder="Licence class, preferred time, the bike or helmet you would like to see…"
             value={values.notes}
             onChange={update("notes")}
             className={`${INPUT_CLASS} resize-none`}
@@ -249,7 +249,7 @@ export default function ReservationForm() {
           type="submit"
           className="min-h-11 rounded-full bg-white px-7 py-3 font-mono text-[10px] uppercase tracking-[0.22em] text-void transition hover:bg-accent hover:text-white active:scale-[0.98] disabled:opacity-50"
         >
-          Request test ride
+          Request a visit
         </button>
       </div>
     </form>
