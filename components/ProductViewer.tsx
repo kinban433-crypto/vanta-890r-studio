@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 import { formatMAD, type Motorcycle } from "@/lib/catalogue";
+import { localizeBike } from "@/lib/catalogue-copy";
 import { useLocale } from "@/lib/i18n";
 
 /**
@@ -11,7 +12,8 @@ import { useLocale } from "@/lib/i18n";
  * and can be switched to a radiology pass (desaturated, high-contrast, scanned).
  */
 export default function ProductViewer({ bike, onClose }: { bike: Motorcycle; onClose: () => void }) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
+  const copy = localizeBike(locale, bike);
   const [zoom, setZoom] = useState(1);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [radiology, setRadiology] = useState(true);
@@ -50,7 +52,7 @@ export default function ProductViewer({ bike, onClose }: { bike: Motorcycle; onC
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`${bike.name} — 3D inspection`}
+      aria-label={`${copy.name} — ${t("viewer.dialog")}`}
       className="fixed inset-0 z-[70] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8"
       onClick={onClose}
     >
@@ -60,16 +62,16 @@ export default function ProductViewer({ bike, onClose }: { bike: Motorcycle; onC
       >
         <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3">
           <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/55">
-            {bike.segment} · {bike.cc} cc · {t("viewer.radiology")}
+            {copy.segment} · {bike.cc} cc · {t("viewer.radiology")}
           </p>
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
-            aria-label="Close 3D inspection"
+            aria-label={t("viewer.closeLabel")}
             className="rounded-full border border-white/25 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/80 transition hover:border-white/70 hover:text-white"
           >
-            Close ✕
+            {t("viewer.close")} ✕
           </button>
         </div>
 
@@ -88,7 +90,7 @@ export default function ProductViewer({ bike, onClose }: { bike: Motorcycle; onC
             >
               <Image
                 src={bike.image}
-                alt={bike.alt}
+                alt={copy.alt}
                 fill
                 priority
                 sizes="(min-width: 1024px) 760px, 100vw"
@@ -111,14 +113,14 @@ export default function ProductViewer({ bike, onClose }: { bike: Motorcycle; onC
           <div className="flex flex-col gap-4 border-t border-white/10 p-5 lg:border-l lg:border-t-0">
             <div>
               <h2 className="font-display text-2xl font-medium tracking-tight text-white">
-                {bike.name}
+                {copy.name}
               </h2>
               <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
                 {bike.cc} cc · {bike.power} · {bike.weight}
               </p>
             </div>
 
-            <p className="text-xs leading-relaxed text-white/55">{bike.blurb}</p>
+            <p className="text-xs leading-relaxed text-white/55">{copy.blurb}</p>
 
             <dl className="grid grid-cols-2 gap-3 border-t border-white/10 pt-4 font-mono text-[10px] uppercase tracking-[0.14em]">
               <div>
@@ -127,7 +129,7 @@ export default function ProductViewer({ bike, onClose }: { bike: Motorcycle; onC
                   <button
                     type="button"
                     onClick={() => setZoom((z) => clampZoom(z - 0.2))}
-                    aria-label="Zoom out"
+                    aria-label={t("viewer.zoomOut")}
                     className="h-8 w-8 rounded-full border border-white/20 text-white/80 transition hover:border-white/60 hover:text-white"
                   >
                     −
@@ -135,7 +137,7 @@ export default function ProductViewer({ bike, onClose }: { bike: Motorcycle; onC
                   <button
                     type="button"
                     onClick={() => setZoom((z) => clampZoom(z + 0.2))}
-                    aria-label="Zoom in"
+                    aria-label={t("viewer.zoomIn")}
                     className="h-8 w-8 rounded-full border border-white/20 text-white/80 transition hover:border-white/60 hover:text-white"
                   >
                     +
@@ -155,7 +157,7 @@ export default function ProductViewer({ bike, onClose }: { bike: Motorcycle; onC
                         : "border-white/20 text-white/70 hover:border-white/60 hover:text-white"
                     }`}
                   >
-                    {radiology ? "X-ray on" : "X-ray off"}
+                    {radiology ? t("viewer.xrayOn") : t("viewer.xrayOff")}
                   </button>
                 </dd>
               </div>

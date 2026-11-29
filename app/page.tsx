@@ -8,101 +8,16 @@ import ReservationForm from "@/components/ReservationForm";
 import ScrollCraft from "@/components/ScrollCraft";
 import Showroom from "@/components/Showroom";
 import ShowroomHeader from "@/components/ShowroomHeader";
-import SpecSheet, { type SpecGroup } from "@/components/SpecSheet";
+import SpecSheet from "@/components/SpecSheet";
 import StudioGallery from "@/components/StudioGallery";
 import SunsetStory from "@/components/SunsetStory";
 import { useLocale } from "@/lib/i18n";
-
-const KEY_METRICS = [
-  { index: "01", label: "Displacement", value: "889", unit: "cc", sub: "Liquid-cooled parallel twin" },
-  { index: "02", label: "Peak power", value: "119", unit: "hp", sub: "At 10,000 rpm" },
-  { index: "03", label: "Wet weight", value: "189", unit: "kg", sub: "Ready to ride, 50/50 balance" },
-  { index: "04", label: "Seat height", value: "815", unit: "mm", sub: "Upright naked ergonomics" },
-];
-
-const SPEC_GROUPS: SpecGroup[] = [
-  {
-    index: "01",
-    id: "engine",
-    title: "Engine",
-    rows: [
-      { label: "Type", value: "Naked" },
-      { label: "Configuration", value: "Parallel twin, DOHC, 8 valves" },
-      { label: "Displacement", value: "889 cc" },
-      { label: "Bore × stroke", value: "90.7 × 68.8 mm" },
-      { label: "Compression", value: "13.5:1" },
-      { label: "Cooling", value: "Liquid cooled" },
-      { label: "Fuel system", value: "43 mm throttle bodies" },
-      { label: "Power", value: "119 hp at 10,000 rpm" },
-      { label: "Max torque", value: "92 Nm at 6,500 rpm" },
-      { label: "Fuel / tank", value: "Petrol · 17.0 L" },
-    ],
-  },
-  {
-    index: "02",
-    id: "transmission",
-    title: "Transmission",
-    rows: [
-      { label: "Gearbox", value: "6-speed" },
-      { label: "Clutch", value: "Assist & slipper, cable" },
-      { label: "Final drive", value: "Chain 520, 16:41" },
-      { label: "Quickshifter", value: "Up & down, standard" },
-    ],
-  },
-  {
-    index: "03",
-    id: "suspension",
-    title: "Suspension",
-    rows: [
-      { label: "Front", value: "43 mm USD fork, TiN coated" },
-      { label: "Front travel", value: "140 mm" },
-      { label: "Rear", value: "Piggyback monoshock" },
-      { label: "Rear travel", value: "130 mm" },
-      { label: "Adjustment", value: "Preload, compression, rebound" },
-    ],
-  },
-  {
-    index: "04",
-    id: "braking",
-    title: "Braking",
-    rows: [
-      { label: "Front brake", value: "Dual 320 mm floating discs" },
-      { label: "Calipers", value: "Radial four-piston" },
-      { label: "Rear brake", value: "240 mm disc, two-piston" },
-      { label: "ABS", value: "Cornering ABS, switchable" },
-      { label: "Rider aids", value: "3 ride modes, traction control" },
-    ],
-  },
-  {
-    index: "05",
-    id: "wheels",
-    title: "Wheels & tyres",
-    rows: [
-      { label: "Front tyre", value: "120/70 ZR17" },
-      { label: "Rear tyre", value: "180/55 ZR17" },
-      { label: "Wheels", value: "Cast alloy, 5-spoke" },
-      { label: "Front rim", value: "17 × 3.50 in" },
-      { label: "Rear rim", value: "17 × 5.50 in" },
-    ],
-  },
-  {
-    index: "06",
-    id: "dimensions",
-    title: "Dimensions & weight",
-    rows: [
-      { label: "Length", value: "2,060 mm" },
-      { label: "Wheelbase", value: "1,435 mm" },
-      { label: "Seat height", value: "815 mm" },
-      { label: "Ground clearance", value: "145 mm" },
-      { label: "Rake / trail", value: "24.5° / 98 mm" },
-      { label: "Wet weight", value: "189 kg" },
-      { label: "Display", value: "5-inch TFT" },
-    ],
-  },
-];
+import { KEY_METRICS, SPEC_SHEET } from "@/lib/spec-sheet";
 
 export default function HomePage() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
+  const metrics = KEY_METRICS[locale];
+  const specGroups = SPEC_SHEET[locale];
 
   return (
     <main className="flex-1">
@@ -132,7 +47,7 @@ export default function HomePage() {
 
         <div className="relative mx-auto flex max-w-6xl items-center justify-between px-6 pt-8 sm:px-10">
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">
-            Measured specification
+            {t("metrics.eyebrow")}
           </p>
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/55">
             890 R · MY26
@@ -140,8 +55,8 @@ export default function HomePage() {
         </div>
 
         <div className="relative mx-auto grid max-w-6xl grid-cols-2 divide-x divide-white/10 sm:grid-cols-4">
-          {KEY_METRICS.map((metric) => (
-            <div key={metric.label} data-reveal className="px-6 py-10 sm:px-8">
+          {metrics.map((metric) => (
+            <div key={metric.index} data-reveal className="px-6 py-10 sm:px-8">
               <p className="font-mono text-[10px] tracking-[0.24em] text-blue-500/80">
                 / {metric.index}
               </p>
@@ -160,7 +75,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <SpecSheet groups={SPEC_GROUPS} />
+      <SpecSheet groups={specGroups} />
 
       {/* Reservation */}
       <section id="visit" aria-labelledby="visit-title" className="border-t border-white/10 bg-panel">

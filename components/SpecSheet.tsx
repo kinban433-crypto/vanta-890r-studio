@@ -1,16 +1,13 @@
 "use client";
 
+import { COLOURS } from "@/lib/catalogue-copy";
 import { useLocale } from "@/lib/i18n";
+import type { SpecGroup } from "@/lib/spec-sheet";
 
-export interface SpecGroup {
-  index: string;
-  id: string;
-  title: string;
-  rows: { label: string; value: string }[];
-}
+export type { SpecGroup };
 
 export default function SpecSheet({ groups }: { groups: SpecGroup[] }) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
 
   return (
     <section
@@ -86,7 +83,7 @@ export default function SpecSheet({ groups }: { groups: SpecGroup[] }) {
 
       <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
-          Colours — Cobalt Metallic · Obsidian Stealth · Rosso Corsa · Glacier White
+          {t("specs.footerColours")} — {COLOURS[locale].join(" · ")}
         </p>
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] tabular-nums text-white/45">
           96 900 MAD · Prix indicatif TTC

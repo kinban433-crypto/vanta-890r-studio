@@ -1,13 +1,12 @@
 "use client";
 
+import { COLOURS } from "@/lib/catalogue-copy";
 import { useLocale } from "@/lib/i18n";
 
 const QUICK_SPECS = ["889 cc", "119 hp", "92 Nm", "189 kg"];
 
-const COLOURS = ["Cobalt Metallic", "Obsidian Stealth", "Rosso Corsa", "Glacier White"];
-
 export default function ProductSummary() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
 
   return (
     <section
@@ -18,7 +17,7 @@ export default function ProductSummary() {
       <div className="mx-auto max-w-6xl px-6 py-16 sm:px-10 sm:py-20">
         <div className="flex flex-wrap items-center gap-3">
           <span className="glass rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
-            Naked
+            {t("product.badge")}
           </span>
           <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/45">
             MY26 · Maroc
@@ -56,7 +55,7 @@ export default function ProductSummary() {
               </span>
             </p>
             <p className="mt-2 text-xs leading-relaxed text-white/50">
-              Hors frais de mise en route. Financement disponible.
+              {t("product.priceNote")}
             </p>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
@@ -81,7 +80,7 @@ export default function ProductSummary() {
             <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/45">
               {t("product.colours")}
             </span>
-            {COLOURS.map((colour) => (
+            {COLOURS[locale].map((colour) => (
               <span
                 key={colour}
                 className="rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white/70"
@@ -91,7 +90,7 @@ export default function ProductSummary() {
             ))}
           </div>
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
-            Casablanca studio · Essai sur rendez-vous
+            {t("product.availability")}
           </p>
         </div>
       </div>
