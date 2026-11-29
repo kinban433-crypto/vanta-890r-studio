@@ -48,9 +48,8 @@ export interface Helmet {
 export const PRICE_NOTE = "Prix indicatif TTC";
 
 /**
- * The showroom floor, ordered by displacement. Every card is a single
- * photograph plus catalogue data — there are no product detail routes in this
- * concept build, so enquiries funnel to `#visit`.
+ * The showroom floor, ordered by displacement. Each entry powers both its
+ * catalogue card and its detail page at `/motorcycles/[slug]`.
  */
 export const MOTORCYCLES: Motorcycle[] = [
   {

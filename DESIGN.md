@@ -74,17 +74,18 @@ counter and numbered captions as the source catalogue.
 ## 7. Depth & elevation
 
 No drop shadows on content. Depth comes from three surface values plus `backdrop-blur` on
-floating studio UI. The 3D stage supplies its own light; overlays are `bg-black/55`–`bg-panel/95`.
+floating studio UI. The sunset film supplies its own light; overlays are `bg-black/55`–`bg-panel/95`.
 
 ## 8. Do / don't
 
-- Do keep the bike as the only subject: the 3D stage plus the five studio photographs of the same
-  bike (`assets/gallery`). Never add stock photography, lifestyle models or icon sets.
+- Do keep the bike as the only subject: the sunset film plus the studio photographs of the same
+  bike (`assets/gallery`). No lifestyle models beyond the single rider in the hero footage.
 - Photography section: uniform 1 px hairline frames on `bg-raised`, mono index labels, copy
   captions at `/45`; hover is a 1.03 image scale plus a bottom scrim, disabled under
   `prefers-reduced-motion`.
 - Do express hierarchy with type size, weight and letterspacing.
-- Don't introduce a third accent colour, gradients on text, or glassmorphism outside the stage.
+- Don't introduce a third accent colour, gradients on text, or glassmorphism outside the hero and
+  sticky header overlays.
 - Don't go below `text-white/45` for text; don't use raw hex values in components — use tokens.
 - Don't animate layout properties; animate opacity/transform only, and disable under
   `prefers-reduced-motion` (camera damping and smooth scrolling included).

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 import {
@@ -78,7 +79,7 @@ export default function Showroom() {
 
         <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {bikes.map((bike) => (
-            <li key={bike.slug}>
+            <li key={bike.slug} data-reveal>
               <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-raised transition-colors duration-300 hover:border-white/25">
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#0e1117]">
                   <Image
@@ -140,12 +141,12 @@ export default function Showroom() {
                         {PRICE_NOTE}
                       </p>
                     </div>
-                    <a
-                      href="#visit"
+                    <Link
+                      href={`/motorcycles/${bike.slug}`}
                       className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-full border border-white/20 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/75 transition hover:border-white/60 hover:text-white active:scale-[0.98]"
                     >
-                      View in store
-                    </a>
+                      View model
+                    </Link>
                   </div>
                 </div>
               </article>

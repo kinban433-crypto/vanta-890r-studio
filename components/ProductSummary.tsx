@@ -21,9 +21,9 @@ export default function ProductSummary() {
 
         <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
           <div>
-            <h1 id="product-title" className="type-display">
+            <h2 id="product-title" data-split className="type-display">
               VANTA 890 R
-            </h1>
+            </h2>
 
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/60">
               The 890 R (2026) is a naked roadster built around an 889 cm³ parallel twin: 119 hp

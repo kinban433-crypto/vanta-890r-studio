@@ -70,7 +70,7 @@ export default function StudioGallery() {
       <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
         <div>
           <p className="eyebrow text-blue-400">Flagship / 890 R</p>
-          <h2 id="gallery-title" className="type-display mt-4">
+          <h2 id="gallery-title" data-split className="type-display mt-4">
             The flagship,
             <br />
             on the record.
@@ -89,7 +89,7 @@ export default function StudioGallery() {
 
       <ol className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {STUDIO_SHOTS.map((shot) => (
-          <li key={shot.index} className="group">
+          <li key={shot.index} data-reveal className="group">
             <figure>
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-raised">
                 <Image

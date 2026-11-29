@@ -1,10 +1,12 @@
-import BikeScrollShowcase from "@/components/BikeScrollShowcase";
 import HelmetRange from "@/components/HelmetRange";
+import HeroVideo from "@/components/HeroVideo";
 import ProductSummary from "@/components/ProductSummary";
 import ReservationForm from "@/components/ReservationForm";
+import ScrollCraft from "@/components/ScrollCraft";
 import Showroom from "@/components/Showroom";
 import ShowroomHeader from "@/components/ShowroomHeader";
 import StudioGallery from "@/components/StudioGallery";
+import SunsetStory from "@/components/SunsetStory";
 
 const KEY_METRICS = [
   {
@@ -115,15 +117,18 @@ const SPEC_GROUPS = [
 export default function HomePage() {
   return (
     <main className="flex-1">
+      <ScrollCraft />
       <ShowroomHeader />
 
-      <BikeScrollShowcase />
+      <HeroVideo />
 
       <ProductSummary />
 
       <Showroom />
 
       <HelmetRange />
+
+      <SunsetStory />
 
       <StudioGallery />
 
@@ -147,7 +152,7 @@ export default function HomePage() {
 
         <div className="relative mx-auto grid max-w-6xl grid-cols-2 divide-x divide-white/10 sm:grid-cols-4">
           {KEY_METRICS.map((metric) => (
-            <div key={metric.label} className="px-6 py-10 sm:px-8">
+            <div key={metric.label} data-reveal className="px-6 py-10 sm:px-8">
               <p className="font-mono text-[10px] tracking-[0.24em] text-blue-500/80">
                 / {metric.index}
               </p>
@@ -175,7 +180,7 @@ export default function HomePage() {
         <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
           <div>
             <p className="eyebrow text-blue-400">Technical sheet</p>
-            <h2 id="specifications-title" className="type-display mt-4">
+            <h2 id="specifications-title" data-split className="type-display mt-4">
               Every number,
               <br />
               engineered in.
@@ -191,6 +196,7 @@ export default function HomePage() {
           {SPEC_GROUPS.map((group) => (
             <div
               key={group.title}
+              data-reveal
               className="bg-raised p-7 transition-colors duration-300 hover:bg-[#10131a] sm:p-8"
             >
               <div className="flex items-baseline justify-between gap-4">
@@ -236,7 +242,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 sm:px-10 sm:py-32 lg:grid-cols-[0.85fr_1fr] lg:gap-16">
           <div className="lg:pt-2">
             <p className="eyebrow text-blue-400">Visit / test ride</p>
-            <h2 id="visit-title" className="type-display mt-4">
+            <h2 id="visit-title" data-split className="type-display mt-4">
               Visit the
               <br />
               showroom.

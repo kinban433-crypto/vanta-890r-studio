@@ -13,7 +13,7 @@ export default function HelmetRange() {
         <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
           <div>
             <p className="eyebrow text-blue-400">Helmets</p>
-            <h2 id="helmets-title" className="type-display mt-4">
+            <h2 id="helmets-title" data-split className="type-display mt-4">
               Every head,
               <br />
               properly fitted.
@@ -32,7 +32,7 @@ export default function HelmetRange() {
 
         <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {HELMETS.map((helmet, index) => (
-            <li key={helmet.slug}>
+            <li key={helmet.slug} data-reveal>
               <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-raised transition-colors duration-300 hover:border-white/25">
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#0e1117]">
                   <Image

@@ -12,7 +12,7 @@ export default function ShowroomHeader() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const hero = document.getElementById("studio");
+    const hero = document.getElementById("hero");
     if (!hero) return;
 
     const update = () => {
@@ -36,27 +36,27 @@ export default function ShowroomHeader() {
         visible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-6 sm:px-10">
-        <a href="#studio" className="flex items-baseline gap-2.5">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-10">
+        <a href="#hero" className="flex shrink-0 items-baseline gap-2.5">
           <span className="font-display text-sm font-semibold tracking-[0.22em] text-white">
             VANTA
           </span>
-          <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/55">
+          <span className="hidden font-mono text-[9px] uppercase tracking-[0.3em] text-white/55 sm:inline">
             MOTO
           </span>
         </a>
 
         <nav
           aria-label="Showroom"
-          className="flex items-center gap-5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/60 sm:gap-8"
+          className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.14em] text-white/60 sm:gap-8 sm:text-[10px] sm:tracking-[0.22em]"
         >
           {LINKS.map((link, index) => (
             <a
               key={link.href}
               href={link.href}
-              className={`transition hover:text-white ${
+              className={`whitespace-nowrap transition hover:text-white ${
                 index === LINKS.length - 1
-                  ? "rounded-full border border-white/20 px-3.5 py-1.5 text-white/80 hover:border-white/60"
+                  ? "rounded-full border border-white/20 px-2.5 py-1.5 text-white/80 hover:border-white/60 sm:px-3.5"
                   : ""
               }`}
             >
