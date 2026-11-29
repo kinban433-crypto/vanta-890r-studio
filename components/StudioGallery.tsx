@@ -3,6 +3,8 @@
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+import { useLocale } from "@/lib/i18n";
+
 import cockpit from "@/assets/gallery/detail-cockpit.jpg";
 import engine from "@/assets/gallery/detail-engine.jpg";
 import trellis from "@/assets/gallery/detail-trellis.jpg";
@@ -64,6 +66,7 @@ const STUDIO_SHOTS: StudioShot[] = [
 ];
 
 export default function StudioGallery() {
+  const { t } = useLocale();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -149,11 +152,11 @@ export default function StudioGallery() {
     >
       <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
         <div>
-          <p className="eyebrow text-blue-400">Flagship / 890 R</p>
+          <p className="eyebrow text-blue-400">{t("gallery.eyebrow")}</p>
           <h2 id="gallery-title" data-split className="type-display mt-4">
-            The flagship,
+            {t("gallery.title1")}
             <br />
-            on the record.
+            {t("gallery.title2")}
           </h2>
         </div>
         <div className="max-w-sm">
@@ -165,7 +168,7 @@ export default function StudioGallery() {
             Gallery (6) · Photography — Marco
           </p>
           <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.24em] text-blue-400/80">
-            Double-click a frame to open it
+            {t("gallery.hint")}
           </p>
         </div>
       </div>

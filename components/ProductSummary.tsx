@@ -1,8 +1,14 @@
+"use client";
+
+import { useLocale } from "@/lib/i18n";
+
 const QUICK_SPECS = ["889 cc", "119 hp", "92 Nm", "189 kg"];
 
 const COLOURS = ["Cobalt Metallic", "Obsidian Stealth", "Rosso Corsa", "Glacier White"];
 
 export default function ProductSummary() {
+  const { t } = useLocale();
+
   return (
     <section
       id="product"
@@ -11,7 +17,7 @@ export default function ProductSummary() {
     >
       <div className="mx-auto max-w-6xl px-6 py-16 sm:px-10 sm:py-20">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full border border-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
+          <span className="glass rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
             Naked
           </span>
           <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/45">
@@ -26,10 +32,7 @@ export default function ProductSummary() {
             </h2>
 
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/60">
-              The 890 R (2026) is a naked roadster built around an 889 cm³ parallel twin: 119 hp
-              at 10,000 rpm and 92 Nm from 6,500 rpm, held in a chromoly trellis. A 815 mm seat
-              and 189 kg ready to ride keep it usable in the city and honest on the open road.
-              Available through the Casablanca studio.
+              {t("product.body")}
             </p>
 
             <ul className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] tabular-nums text-white/65">
@@ -48,7 +51,7 @@ export default function ProductSummary() {
             </p>
             <p className="mt-2 font-mono text-4xl font-medium tabular-nums leading-none tracking-tight text-white sm:text-5xl">
               96 900
-              <span className="ml-2 align-baseline font-mono text-xs uppercase tracking-[0.16em] text-white/55">
+              <span className="ms-2 align-baseline font-mono text-xs uppercase tracking-[0.16em] text-white/55">
                 MAD
               </span>
             </p>
@@ -61,13 +64,13 @@ export default function ProductSummary() {
                 href="#visit"
                 className="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-6 py-3 font-mono text-[10px] uppercase tracking-[0.22em] text-void transition hover:bg-accent hover:text-white active:scale-[0.98] lg:min-w-[13.5rem]"
               >
-                Book a test ride
+                {t("product.book")}
               </a>
               <a
                 href="#specifications"
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/20 px-6 py-3 font-mono text-[10px] uppercase tracking-[0.22em] text-white/80 transition hover:border-white/60 hover:text-white active:scale-[0.98] lg:min-w-[13.5rem]"
+                className="glass inline-flex min-h-11 items-center justify-center rounded-full px-6 py-3 font-mono text-[10px] uppercase tracking-[0.22em] text-white/80 transition hover:text-white active:scale-[0.98] lg:min-w-[13.5rem]"
               >
-                Full spec sheet
+                {t("product.spec")}
               </a>
             </div>
           </div>
@@ -76,7 +79,7 @@ export default function ProductSummary() {
         <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-baseline sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/45">
-              Colours
+              {t("product.colours")}
             </span>
             {COLOURS.map((colour) => (
               <span

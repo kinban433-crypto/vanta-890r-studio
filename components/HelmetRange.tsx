@@ -1,8 +1,13 @@
+"use client";
+
 import Image from "next/image";
 
 import { HELMETS, PRICE_NOTE, formatMAD } from "@/lib/catalogue";
+import { useLocale } from "@/lib/i18n";
 
 export default function HelmetRange() {
+  const { t } = useLocale();
+
   return (
     <section
       id="helmets"
@@ -12,18 +17,15 @@ export default function HelmetRange() {
       <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
         <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
           <div>
-            <p className="eyebrow text-blue-400">Helmets</p>
+            <p className="eyebrow text-blue-400">{t("helmets.eyebrow")}</p>
             <h2 id="helmets-title" data-split className="type-display mt-4">
-              Every head,
+              {t("helmets.title1")}
               <br />
-              properly fitted.
+              {t("helmets.title2")}
             </h2>
           </div>
           <div className="max-w-sm">
-            <p className="text-sm leading-relaxed text-white/60">
-              Full-face, modular, off-road and open-face, XS to XXL. We fit in the shop: twenty
-              minutes, pressure points checked, visor and comms mounted before you leave.
-            </p>
+            <p className="text-sm leading-relaxed text-white/60">{t("helmets.body")}</p>
             <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.24em] text-white/45">
               Helmets (4) · ECE 22.06
             </p>
@@ -88,7 +90,7 @@ export default function HelmetRange() {
                       href="#visit"
                       className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-full border border-white/20 px-3.5 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-white/75 transition hover:border-white/60 hover:text-white active:scale-[0.98]"
                     >
-                      Try on
+                      {t("helmets.try")}
                     </a>
                   </div>
                 </div>

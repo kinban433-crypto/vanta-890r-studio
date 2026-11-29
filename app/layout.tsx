@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import BackToTop from "@/components/BackToTop";
+import GarageGate from "@/components/GarageGate";
 import SmoothScroll from "@/components/SmoothScroll";
+import { LocaleProvider } from "@/lib/i18n";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,7 +27,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "VANTA Moto — Motorcycle & Helmet Showroom, Casablanca",
   description:
-    "A Casablanca showroom for motorcycles from 49 to 1 198 cc and ECE 22.06 helmets: mopeds, scooters, trail, adventure, cruiser and the 890 R flagship, rendered live in 3D.",
+    "A Casablanca showroom for motorcycles from 49 to 1 198 cc and ECE 22.06 helmets: mopeds, scooters, trail, adventure, cruiser and the 890 R flagship. Available in English, French and Arabic.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -34,7 +37,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${display.variable} ${mono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[#0b0d11] text-[#f5f7fa]">
-        <SmoothScroll>{children}</SmoothScroll>
+        <LocaleProvider>
+          <GarageGate />
+          <SmoothScroll>{children}</SmoothScroll>
+          <BackToTop />
+        </LocaleProvider>
       </body>
     </html>
   );

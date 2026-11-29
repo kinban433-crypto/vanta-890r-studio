@@ -2,14 +2,18 @@
 
 import { useEffect, useState } from "react";
 
-const LINKS = [
-  { label: "Motorcycles", href: "#motorcycles" },
-  { label: "Helmets", href: "#helmets" },
-  { label: "Visit", href: "#visit" },
-];
+import { useLocale } from "@/lib/i18n";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function ShowroomHeader() {
+  const { t } = useLocale();
   const [visible, setVisible] = useState(false);
+
+  const links = [
+    { label: t("nav.motorcycles"), href: "#motorcycles" },
+    { label: t("nav.helmets"), href: "#helmets" },
+    { label: t("nav.visit"), href: "#visit" },
+  ];
 
   useEffect(() => {
     const hero = document.getElementById("hero");
@@ -38,7 +42,7 @@ export default function ShowroomHeader() {
     >
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-10">
         <a href="#hero" className="flex shrink-0 items-baseline gap-2.5">
-          <span className="font-display text-sm font-semibold tracking-[0.22em] text-white">
+          <span className="font-display text-base font-semibold tracking-[0.2em] text-white sm:text-lg">
             VANTA
           </span>
           <span className="hidden font-mono text-[9px] uppercase tracking-[0.3em] text-white/55 sm:inline">
@@ -46,24 +50,27 @@ export default function ShowroomHeader() {
           </span>
         </a>
 
-        <nav
-          aria-label="Showroom"
-          className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.14em] text-white/60 sm:gap-8 sm:text-[10px] sm:tracking-[0.22em]"
-        >
-          {LINKS.map((link, index) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`whitespace-nowrap transition hover:text-white ${
-                index === LINKS.length - 1
-                  ? "rounded-full border border-white/20 px-2.5 py-1.5 text-white/80 hover:border-white/60 sm:px-3.5"
-                  : ""
-              }`}
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+        <div className="flex items-center gap-2 sm:gap-4">
+          <nav
+            aria-label="Showroom"
+            className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.14em] text-white/60 sm:gap-8 sm:text-[10px] sm:tracking-[0.22em]"
+          >
+            {links.map((link, index) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`whitespace-nowrap transition hover:text-white ${
+                  index === links.length - 1
+                    ? "rounded-full border border-white/20 px-2.5 py-1.5 text-white/80 hover:border-white/60 sm:px-3.5"
+                    : ""
+                }`}
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+          <LanguageSwitcher />
+        </div>
       </div>
     </header>
   );

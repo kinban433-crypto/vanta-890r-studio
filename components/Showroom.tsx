@@ -9,13 +9,18 @@ import {
   PRICE_NOTE,
   SEGMENTS,
   formatMAD,
+  type Motorcycle,
   type SegmentKey,
 } from "@/lib/catalogue";
+import { useLocale } from "@/lib/i18n";
+import ProductViewer from "./ProductViewer";
 
 type Filter = SegmentKey | "all";
 
 export default function Showroom() {
+  const { t } = useLocale();
   const [filter, setFilter] = useState<Filter>("all");
+  const [inspected, setInspected] = useState<Motorcycle | null>(null);
 
   const bikes =
     filter === "all" ? MOTORCYCLES : MOTORCYCLES.filter((bike) => bike.segmentKey === filter);
@@ -29,18 +34,19 @@ export default function Showroom() {
       <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 sm:py-32">
         <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
           <div>
-            <p className="eyebrow text-blue-400">Motorcycles</p>
+            <p className="eyebrow text-blue-400">{t("showroom.eyebrow")}</p>
             <h2 id="motorcycles-title" className="type-display mt-4">
-              Nine machines,
+              {t("showroom.title1")}
               <br />
-              49 to 1 198 cc.
+              {t("showroom.title2")}
             </h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-white/60">
-            One floor, the whole licence ladder. Mopeds and commuters at the front, the flagship
-            and a 1200 tourer at the back. Every bike is registered, plated and ready for a
-            road test from the showroom.
-          </p>
+          <div className="max-w-sm">
+            <p className="text-sm leading-relaxed text-white/60">{t("showroom.body")}</p>
+            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-blue-400/80">
+              {t("showroom.hint")}
+            </p>
+          </div>
         </div>
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -73,7 +79,7 @@ export default function Showroom() {
             aria-live="polite"
             className="font-mono text-[10px] uppercase tracking-[0.22em] tabular-nums text-white/45"
           >
-            {bikes.length} {bikes.length === 1 ? "model" : "models"} in stock
+            {bikes.length} {t("showroom.inStock")}
           </p>
         </div>
 
@@ -81,7 +87,11 @@ export default function Showroom() {
           {bikes.map((bike) => (
             <li key={bike.slug} data-reveal>
               <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-raised transition-colors duration-300 hover:border-white/25">
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#0e1117]">
+                <div
+                  className="relative aspect-[4/3] cursor-zoom-in overflow-hidden bg-[#0e1117]"
+                  onDoubleClick={() => setInspected(bike)}
+                  title={t("showroom.hint")}
+                >
                   <Image
                     src={bike.image}
                     alt={bike.alt}
@@ -145,7 +155,7 @@ export default function Showroom() {
                       href={`/motorcycles/${bike.slug}`}
                       className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-full border border-white/20 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/75 transition hover:border-white/60 hover:text-white active:scale-[0.98]"
                     >
-                      View model
+                      {t("showroom.view")}
                     </Link>
                   </div>
                 </div>
@@ -158,6 +168,10 @@ export default function Showroom() {
           Stock changes weekly · Financing 12–48 months · Trade-in valuation on the day
         </p>
       </div>
+
+      {inspected ? (
+        <ProductViewer bike={inspected} onClose={() => setInspected(null)} />
+      ) : null}
     </section>
   );
 }
