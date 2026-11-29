@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import Typewriter from "./Typewriter";
+
 const CHAPTERS = [
   {
     index: "01",
@@ -31,6 +33,19 @@ export default function SunsetStory() {
             <h2 id="sunset-title" data-split className="type-display mt-4">
               Photography, then the words.
             </h2>
+            <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.24em] text-white/55">
+              <span aria-hidden className="text-[#fb923c]">
+                ›{" "}
+              </span>
+              <Typewriter
+                className="text-white/80"
+                phrases={[
+                  "Traffic thins at 18:40.",
+                  "The coast road empties.",
+                  "The Atlantic turns copper.",
+                ]}
+              />
+            </p>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-white/60">
             Three hours on the coast, shot at golden hour. Scroll it slowly — the light does

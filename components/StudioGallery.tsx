@@ -1,4 +1,7 @@
+"use client";
+
 import Image, { type StaticImageData } from "next/image";
+import { useEffect, useRef, useState } from "react";
 
 import cockpit from "@/assets/gallery/detail-cockpit.jpg";
 import engine from "@/assets/gallery/detail-engine.jpg";
@@ -61,6 +64,40 @@ const STUDIO_SHOTS: StudioShot[] = [
 ];
 
 export default function StudioGallery() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+
+  const open = (index: number) => {
+    openerRef.current = document.activeElement as HTMLElement | null;
+    setOpenIndex(index);
+  };
+
+  const close = () => {
+    setOpenIndex(null);
+    openerRef.current?.focus();
+  };
+
+  useEffect(() => {
+    if (openIndex === null) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenIndex(null);
+    };
+
+    const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+    closeRef.current?.focus();
+
+    return () => {
+      document.documentElement.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [openIndex]);
+
+  const shot = openIndex === null ? null : STUDIO_SHOTS[openIndex];
+
   return (
     <section
       id="gallery"
@@ -84,40 +121,103 @@ export default function StudioGallery() {
           <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.24em] text-white/45">
             Gallery (6) · Photography — Marco
           </p>
+          <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.24em] text-blue-400/80">
+            Double-click a frame to open it
+          </p>
         </div>
       </div>
 
       <ol className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {STUDIO_SHOTS.map((shot) => (
-          <li key={shot.index} data-reveal className="group">
+        {STUDIO_SHOTS.map((item, index) => (
+          <li key={item.index} data-reveal className="group">
             <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-raised">
+              <div
+                className="scan-frame relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-xl border border-white/10 bg-raised"
+                onDoubleClick={() => open(index)}
+                title="Double-click to open"
+              >
                 <Image
-                  src={shot.src}
-                  alt={shot.alt}
+                  src={item.src}
+                  alt={item.alt}
                   fill
                   placeholder="blur"
                   sizes="(min-width: 1024px) 360px, (min-width: 640px) 48vw, 100vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
+                <span aria-hidden className="scan-beam z-10" />
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                 />
               </div>
               <figcaption className="mt-3 flex items-baseline justify-between gap-4">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
-                  {shot.label}
+                  {item.label}
                 </span>
                 <span className="font-mono text-[10px] tracking-[0.22em] text-white/40">
-                  / {shot.index}
+                  / {item.index}
                 </span>
               </figcaption>
-              <p className="mt-1 text-xs leading-relaxed text-white/45">{shot.caption}</p>
+              <div className="mt-1 flex items-start justify-between gap-4">
+                <p className="text-xs leading-relaxed text-white/45">{item.caption}</p>
+                <button
+                  type="button"
+                  onClick={() => open(index)}
+                  className="shrink-0 font-mono text-[9px] uppercase tracking-[0.18em] text-white/45 underline decoration-white/20 underline-offset-4 transition hover:text-white"
+                >
+                  Expand
+                </button>
+              </div>
             </figure>
           </li>
         ))}
       </ol>
+
+      {shot ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${shot.label} — image viewer`}
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8"
+          onClick={close}
+        >
+          <div
+            className="lightbox-pop relative w-full max-w-4xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/15 bg-black">
+              <Image
+                src={shot.src}
+                alt={shot.alt}
+                fill
+                sizes="(min-width: 1024px) 900px, 100vw"
+                className="object-contain"
+                priority
+              />
+              <span aria-hidden className="lightbox-scan" />
+              <span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10" />
+            </div>
+
+            <div className="mt-4 flex items-start justify-between gap-6">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#fb923c]">
+                  {shot.index} / {shot.label}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-white/60">{shot.caption}</p>
+              </div>
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={close}
+                aria-label="Close image viewer"
+                className="shrink-0 rounded-full border border-white/25 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/80 transition hover:border-white/70 hover:text-white"
+              >
+                Close ✕
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

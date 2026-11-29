@@ -42,6 +42,7 @@ const KEY_METRICS = [
 const SPEC_GROUPS = [
   {
     index: "01",
+    id: "engine",
     title: "Engine",
     rows: [
       { label: "Type", value: "Naked" },
@@ -58,6 +59,7 @@ const SPEC_GROUPS = [
   },
   {
     index: "02",
+    id: "transmission",
     title: "Transmission",
     rows: [
       { label: "Gearbox", value: "6-speed" },
@@ -68,6 +70,7 @@ const SPEC_GROUPS = [
   },
   {
     index: "03",
+    id: "suspension",
     title: "Suspension",
     rows: [
       { label: "Front", value: "43 mm USD fork, TiN coated" },
@@ -79,6 +82,7 @@ const SPEC_GROUPS = [
   },
   {
     index: "04",
+    id: "braking",
     title: "Braking",
     rows: [
       { label: "Front brake", value: "Dual 320 mm floating discs" },
@@ -90,6 +94,7 @@ const SPEC_GROUPS = [
   },
   {
     index: "05",
+    id: "wheels",
     title: "Wheels & tyres",
     rows: [
       { label: "Front tyre", value: "120/70 ZR17" },
@@ -101,6 +106,7 @@ const SPEC_GROUPS = [
   },
   {
     index: "06",
+    id: "dimensions",
     title: "Dimensions & weight",
     rows: [
       { label: "Length", value: "2,060 mm" },
@@ -192,12 +198,34 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2">
+        <nav
+          aria-label="Technical sheet sections"
+          className="sticky top-14 z-30 -mx-6 mt-10 border-y border-white/10 bg-void/90 backdrop-blur-xl sm:-mx-10"
+        >
+          <div className="flex items-center gap-1 overflow-x-auto px-5 py-2 sm:px-9">
+            <span className="hidden shrink-0 pr-3 font-mono text-[9px] uppercase tracking-[0.24em] text-white/40 sm:inline">
+              Jump to
+            </span>
+            {SPEC_GROUPS.map((group) => (
+              <a
+                key={group.id}
+                href={`#spec-${group.id}`}
+                className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white/60 transition hover:bg-white/[0.06] hover:text-white"
+              >
+                <span className="mr-1.5 tabular-nums text-white/35">{group.index}</span>
+                {group.title}
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2">
           {SPEC_GROUPS.map((group) => (
             <div
               key={group.title}
+              id={`spec-${group.id}`}
               data-reveal
-              className="bg-raised p-7 transition-colors duration-300 hover:bg-[#10131a] sm:p-8"
+              className="scroll-mt-32 bg-raised p-7 transition-colors duration-300 hover:bg-[#10131a] sm:p-8"
             >
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-display text-lg font-medium tracking-tight text-white">
