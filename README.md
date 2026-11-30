@@ -75,8 +75,11 @@ public/video/
 3840×2160 master, phones and tablets stream the 5 MB 1080p cut, so a phone never pulls the
 24 MB hero. The poster renders immediately and stays up until that choice is applied.
 
-Swapping the film is a file replacement: keep the same names, or update `HERO_SRC_4K` /
-`HERO_SRC_1080` and the `poster` in `HeroVideo.tsx`. Keep both H.264 so mobile decoders stay
+`next.config.ts` sends `/video/:path*` with `Cache-Control: public, max-age=31536000,
+immutable`, so the film is fetched once per browser and never re-validated. Because of that,
+swapping the footage means giving the new files different names (then update `HERO_SRC_4K` /
+`HERO_SRC_1080` and the `poster` in `HeroVideo.tsx`) — the same name would keep serving the
+old bytes to returning visitors. Keep both H.264 so mobile decoders stay
 happy; the parallax crop is why the desktop cut stays 4K.
 
 ## Smooth scrolling and scroll craft
