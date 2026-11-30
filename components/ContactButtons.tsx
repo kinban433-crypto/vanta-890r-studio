@@ -2,13 +2,8 @@
 
 import { useLocale } from "@/lib/i18n";
 
-const WHATSAPP_HREF = `https://wa.me/212522558900?text=${encodeURIComponent(
-  "Hello VANTA Moto — I would like to book a sunset test ride."
-)}`;
-
-const EMAIL_HREF = `mailto:salon@vantamotor.ma?subject=${encodeURIComponent(
-  "Test ride — VANTA Moto"
-)}`;
+const WHATSAPP_NUMBER = "212522558900";
+const SALON_EMAIL = "salon@vantamotor.ma";
 
 function ChatIcon() {
   return (
@@ -42,10 +37,18 @@ const BASE =
 export default function ContactButtons({ className = "" }: { className?: string }) {
   const { t } = useLocale();
 
+  // Prefills follow the active language, so the message arrives as written.
+  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    t("contact.whatsappText")
+  )}`;
+  const emailHref = `mailto:${SALON_EMAIL}?subject=${encodeURIComponent(
+    t("contact.emailSubject")
+  )}`;
+
   return (
     <div className={`flex flex-wrap items-center gap-3 ${className}`}>
       <a
-        href={WHATSAPP_HREF}
+        href={whatsappHref}
         target="_blank"
         rel="noreferrer"
         className={`${BASE} hover:bg-[#25D366]/15`}
@@ -55,7 +58,7 @@ export default function ContactButtons({ className = "" }: { className?: string 
         </span>
         {t("contact.whatsapp")}
       </a>
-      <a href={EMAIL_HREF} className={`${BASE} hover:bg-blue-500/15`}>
+      <a href={emailHref} className={`${BASE} hover:bg-blue-500/15`}>
         <span className="text-blue-400">
           <MailIcon />
         </span>

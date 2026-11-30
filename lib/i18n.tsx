@@ -25,6 +25,8 @@ const en = {
   "hero.browse": "Browse 9 models",
   "contact.whatsapp": "WhatsApp",
   "contact.email": "Email",
+  "contact.whatsappText": "Hello VANTA Moto — I would like to book a sunset test ride.",
+  "contact.emailSubject": "Test ride — VANTA Moto",
   "product.eyebrow": "Flagship / 890 R",
   "product.body":
     "The 890 R (2026) is a naked roadster built around an 889 cm³ parallel twin: 119 hp at 10,000 rpm and 92 Nm from 6,500 rpm, held in a chromoly trellis. A 815 mm seat and 189 kg ready to ride keep it usable in the city and honest on the open road.",
@@ -202,6 +204,9 @@ const fr: Record<Key, string> = {
   "hero.browse": "Voir les 9 modèles",
   "contact.whatsapp": "WhatsApp",
   "contact.email": "E-mail",
+  "contact.whatsappText":
+    "Bonjour VANTA Moto — je souhaite réserver un essai au coucher du soleil.",
+  "contact.emailSubject": "Essai — VANTA Moto",
   "product.eyebrow": "Fleuron / 890 R",
   "product.body":
     "La 890 R (2026) est un roadster naked construit autour d'un bicylindre parallèle de 889 cm³ : 119 ch à 10 000 tr/min et 92 Nm dès 6 500 tr/min, dans un treillis chromoly. Selle à 815 mm et 189 kg tous pleins faits : utilisable en ville, honnête sur la route.",
@@ -376,6 +381,8 @@ const ar: Record<Key, string> = {
   "hero.browse": "تصفح 9 موديلات",
   "contact.whatsapp": "واتساب",
   "contact.email": "البريد",
+  "contact.whatsappText": "مرحبًا VANTA Moto — أود حجز جولة تجريبية عند الغروب.",
+  "contact.emailSubject": "جولة تجريبية — VANTA Moto",
   "product.eyebrow": "الرائد / 890 R",
   "product.body":
     "الـ 890 R (2026) دراجة عارية بمحرك توأم متوازٍ سعة 889 سم³: 119 حصانًا عند 10 000 دورة و92 نيوتن متر من 6 500 دورة، داخل هيكل فولاذي شبكي. مقعد بارتفاع 815 مم ووزن 189 كجم جاهزة للقيادة.",
