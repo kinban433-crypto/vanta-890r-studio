@@ -2,16 +2,27 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import ContactButtons from "./ContactButtons";
 import FireButton from "./FireButton";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useLocale } from "@/lib/i18n";
 
+const HERO_SRC_4K = "/video/casablanca-sunset.mp4";
+const HERO_SRC_1080 = "/video/casablanca-sunset-1080p.mp4";
+
+/** Wide viewports get the 4K master; narrow screens stream the 5 MB 1080p cut. */
+const WIDE_VIEWPORT = "(min-width: 1024px)";
+
 export default function HeroVideo() {
   const sectionRef = useRef<HTMLElement>(null);
   const { t } = useLocale();
+  const [src, setSrc] = useState<string>();
+
+  useEffect(() => {
+    setSrc(window.matchMedia(WIDE_VIEWPORT).matches ? HERO_SRC_4K : HERO_SRC_1080);
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -61,7 +72,7 @@ export default function HeroVideo() {
       <div data-hero-media className="absolute inset-0 -z-10 will-change-transform">
         <video
           className="h-full w-full object-cover"
-          src="/video/casablanca-sunset.mp4"
+          src={src}
           poster="/video/casablanca-sunset-poster.jpg"
           autoPlay
           muted

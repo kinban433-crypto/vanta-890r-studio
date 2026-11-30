@@ -67,12 +67,17 @@ scrubbed `ScrollTrigger`s, skipped entirely under `prefers-reduced-motion`.
 ```
 public/video/
 ├── casablanca-sunset.mp4          # 4K UHD 3840×2160, 20 s, ~24 MB, Pexels free licence
+├── casablanca-sunset-1080p.mp4    # 1920×1080, 20 s, ~5 MB — narrow screens
 └── casablanca-sunset-poster.jpg   # 2560 px first paint + reduced-data fallback
 ```
 
-Swapping the film is a file replacement: keep the same name, or update the `src` and `poster`
-in `HeroVideo.tsx`. Keep it H.264 so mobile decoders stay happy; the current cut is a
-3840×2160 encode (~24 MB) and the parallax crop needs the extra resolution.
+`HeroVideo.tsx` picks the file on mount from `(min-width: 1024px)`: wide viewports get the
+3840×2160 master, phones and tablets stream the 5 MB 1080p cut, so a phone never pulls the
+24 MB hero. The poster renders immediately and stays up until that choice is applied.
+
+Swapping the film is a file replacement: keep the same names, or update `HERO_SRC_4K` /
+`HERO_SRC_1080` and the `poster` in `HeroVideo.tsx`. Keep both H.264 so mobile decoders stay
+happy; the parallax crop is why the desktop cut stays 4K.
 
 ## Smooth scrolling and scroll craft
 
