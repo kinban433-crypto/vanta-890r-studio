@@ -1,8 +1,9 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+import { STUDIO_SHOT_COPY } from "@/lib/gallery-copy";
 import { useLocale } from "@/lib/i18n";
 
 import cockpit from "@/assets/gallery/detail-cockpit.jpg";
@@ -12,61 +13,11 @@ import profile from "@/assets/gallery/studio-profile.jpg";
 import rear from "@/assets/gallery/studio-rear.jpg";
 import threeQuarter from "@/assets/gallery/studio-three-quarter.jpg";
 
-interface StudioShot {
-  index: string;
-  label: string;
-  caption: string;
-  src: StaticImageData;
-  alt: string;
-}
-
-const STUDIO_SHOTS: StudioShot[] = [
-  {
-    index: "01",
-    label: "Three-quarter front",
-    caption: "Cobalt bodywork, studio key light at 45° · 889 cc parallel twin",
-    src: threeQuarter,
-    alt: "Three-quarter front view of the VANTA 890 R naked sport bike in cobalt bodywork on a black studio floor",
-  },
-  {
-    index: "02",
-    label: "Three-quarter rear",
-    caption: "Exposed subframe, piggyback shock and LED tail light",
-    src: rear,
-    alt: "Rear three-quarter view of the VANTA 890 R showing the cobalt tank, tail light and undertail exhaust",
-  },
-  {
-    index: "03",
-    label: "Side elevation",
-    caption: "Cobalt bodywork · full side profile, wheels loaded",
-    src: profile,
-    alt: "Full side profile of the VANTA 890 R naked bike in cobalt bodywork against a black studio backdrop",
-  },
-  {
-    index: "04",
-    label: "Engine",
-    caption: "889 cc twin · brushed crankcase covers",
-    src: engine,
-    alt: "Macro detail of the 889 cc parallel twin engine, brushed aluminium covers and machined bolts",
-  },
-  {
-    index: "05",
-    label: "Trellis",
-    caption: "Chromoly lattice · crimson powder coat",
-    src: trellis,
-    alt: "Detail of the crimson chromoly trellis frame tubes, weld beads and rear piggyback shock",
-  },
-  {
-    index: "06",
-    label: "Cockpit",
-    caption: "Tapered bar · 5-inch TFT, night mode",
-    src: cockpit,
-    alt: "Overhead view of the naked cockpit: tapered handlebar, machined triple clamp and five-inch TFT display",
-  },
-];
+const STUDIO_IMAGES = [threeQuarter, rear, profile, engine, trellis, cockpit];
 
 export default function StudioGallery() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
+  const copies = STUDIO_SHOT_COPY[locale];
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -142,7 +93,14 @@ export default function StudioGallery() {
     };
   }, [openIndex]);
 
-  const shot = openIndex === null ? null : STUDIO_SHOTS[openIndex];
+  const shot =
+    openIndex === null
+      ? null
+      : {
+          ...copies[openIndex],
+          index: String(openIndex + 1).padStart(2, "0"),
+          src: STUDIO_IMAGES[openIndex],
+        };
 
   return (
     <section
@@ -160,12 +118,9 @@ export default function StudioGallery() {
           </h2>
         </div>
         <div className="max-w-sm">
-          <p className="text-sm leading-relaxed text-white/60">
-            Six frames of the 890 R from one studio session: the same bike, the same light, no
-            retouching on panel gaps or welds.
-          </p>
+          <p className="text-sm leading-relaxed text-white/60">{t("gallery.body")}</p>
           <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.24em] text-white/45">
-            Gallery (6) · Photography — Marco
+            {t("gallery.meta")}
           </p>
           <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.24em] text-blue-400/80">
             {t("gallery.hint")}
@@ -174,17 +129,17 @@ export default function StudioGallery() {
       </div>
 
       <ol className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {STUDIO_SHOTS.map((item, index) => (
-          <li key={item.index} data-reveal className="group">
+        {copies.map((copy, index) => (
+          <li key={index} data-reveal className="group">
             <figure>
               <div
                 className="scan-frame relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-xl border border-white/10 bg-raised"
                 onDoubleClick={() => open(index)}
-                title="Double-click to open"
+                title={t("gallery.openTitle")}
               >
                 <Image
-                  src={item.src}
-                  alt={item.alt}
+                  src={STUDIO_IMAGES[index]}
+                  alt={copy.alt}
                   fill
                   placeholder="blur"
                   sizes="(min-width: 1024px) 360px, (min-width: 640px) 48vw, 100vw"
@@ -198,20 +153,20 @@ export default function StudioGallery() {
               </div>
               <figcaption className="mt-3 flex items-baseline justify-between gap-4">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
-                  {item.label}
+                  {copy.label}
                 </span>
                 <span className="font-mono text-[10px] tracking-[0.22em] text-white/40">
-                  / {item.index}
+                  / {String(index + 1).padStart(2, "0")}
                 </span>
               </figcaption>
               <div className="mt-1 flex items-start justify-between gap-4">
-                <p className="text-xs leading-relaxed text-white/45">{item.caption}</p>
+                <p className="text-xs leading-relaxed text-white/45">{copy.caption}</p>
                 <button
                   type="button"
                   onClick={() => open(index)}
                   className="shrink-0 font-mono text-[9px] uppercase tracking-[0.18em] text-white/45 underline decoration-white/20 underline-offset-4 transition hover:text-white"
                 >
-                  Expand
+                  {t("gallery.expand")}
                 </button>
               </div>
             </figure>
@@ -224,7 +179,7 @@ export default function StudioGallery() {
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
-          aria-label={`${shot.label} — image viewer`}
+          aria-label={`${shot.label} — ${t("gallery.viewerLabel")}`}
           tabIndex={-1}
           className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8"
           onClick={close}
@@ -257,10 +212,10 @@ export default function StudioGallery() {
                 ref={closeRef}
                 type="button"
                 onClick={close}
-                aria-label="Close image viewer"
+                aria-label={t("gallery.closeLabel")}
                 className="shrink-0 rounded-full border border-white/25 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/80 transition hover:border-white/70 hover:text-white"
               >
-                Close ✕
+                {t("gallery.close")} ✕
               </button>
             </div>
           </div>

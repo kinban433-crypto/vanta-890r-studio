@@ -52,7 +52,7 @@ export default function ShowroomHeader() {
 
         <div className="flex items-center gap-2 sm:gap-4">
           <nav
-            aria-label="Showroom"
+            aria-label={t("nav.showroom")}
             className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.14em] text-white/60 sm:gap-8 sm:text-[10px] sm:tracking-[0.22em]"
           >
             {links.map((link, index) => (

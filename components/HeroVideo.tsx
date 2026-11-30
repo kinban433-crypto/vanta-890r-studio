@@ -85,7 +85,7 @@ export default function HeroVideo() {
             </span>
           </div>
           <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.3em] text-white/50">
-            Motorcycles &amp; helmets · Casablanca
+            {t("hero.tagline")}
           </p>
         </div>
 
@@ -129,7 +129,7 @@ export default function HeroVideo() {
           </p>
 
           <div className="mt-6 flex flex-col items-start gap-4 sm:mt-8 sm:flex-row sm:items-center sm:gap-5">
-            <FireButton href="#visit" label={t("hero.cta")} note="2 slots left this week" />
+            <FireButton href="#visit" label={t("hero.cta")} note={t("hero.note")} />
             <a
               href="#motorcycles"
               className="glass inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/85 transition hover:text-white active:scale-[0.98]"
@@ -144,7 +144,7 @@ export default function HeroVideo() {
 
         <div className="mx-auto mt-7 flex max-w-6xl items-center justify-between gap-4 border-t border-white/15 pt-4 font-mono text-[9px] uppercase tracking-[0.26em] text-white/45 sm:mt-10">
           <span>{t("gate.hint")}</span>
-          <span className="hidden sm:inline">Film · Pexels / Pavel Danilyuk</span>
+          <span className="hidden sm:inline">{t("hero.credit")}</span>
         </div>
       </div>
     </section>

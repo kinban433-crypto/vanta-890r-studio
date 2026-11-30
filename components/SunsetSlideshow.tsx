@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+import { useLocale } from "@/lib/i18n";
+
 import one from "@/assets/sunset/sunset-1.jpg";
 import two from "@/assets/sunset/sunset-2.jpg";
 import three from "@/assets/sunset/sunset-3.jpg";
@@ -18,6 +20,7 @@ const SLIDES = [
 const HOLD_MS = 5200;
 
 export default function SunsetSlideshow() {
+  const { t } = useLocale();
   const [active, setActive] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -67,7 +70,7 @@ export default function SunsetSlideshow() {
 
       <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-4">
         <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/70">
-          Corniche, Casablanca · golden hour
+          {t("sunset.photoCaption")}
         </p>
         <div className="flex items-center gap-1.5">
           {SLIDES.map((_, index) => (
@@ -75,7 +78,7 @@ export default function SunsetSlideshow() {
               key={index}
               type="button"
               onClick={() => setActive(index)}
-              aria-label={`Photo ${index + 1}`}
+              aria-label={`${t("sunset.photo")} ${index + 1}`}
               aria-pressed={index === active}
               className={`h-1.5 rounded-full transition-all duration-300 ${
                 index === active ? "w-6 bg-white" : "w-1.5 bg-white/40 hover:bg-white/70"

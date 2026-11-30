@@ -94,25 +94,23 @@ export default function HomePage() {
             <dl className="mt-10 space-y-5 border-t border-white/10 pt-8">
               <div>
                 <dt className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/50">
-                  Showroom
+                  {t("visit.showroom")}
                 </dt>
                 <dd className="mt-1.5 text-sm text-white/80">
-                  14 Atelier Lane, Casablanca
+                  {t("visit.address")}
                   <br />
-                  Tuesday to Saturday · 9:00–19:00
+                  {t("visit.hours")}
                 </dd>
               </div>
               <div>
                 <dt className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/50">
-                  On the floor
+                  {t("visit.floor")}
                 </dt>
-                <dd className="mt-1.5 text-sm text-white/80">
-                  49 to 1 198 cc · helmets XS to XXL
-                </dd>
+                <dd className="mt-1.5 text-sm text-white/80">{t("visit.floorValue")}</dd>
               </div>
               <div>
                 <dt className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/50">
-                  Direct line
+                  {t("visit.direct")}
                 </dt>
                 <dd className="mt-1.5 text-sm tabular-nums text-white/80">
                   +212 5 22 55 89 00
@@ -120,11 +118,9 @@ export default function HomePage() {
               </div>
               <div>
                 <dt className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/50">
-                  Included
+                  {t("visit.included")}
                 </dt>
-                <dd className="mt-1.5 text-sm text-white/80">
-                  Licence check, helmet fitting, 20 km road loop
-                </dd>
+                <dd className="mt-1.5 text-sm text-white/80">{t("visit.includedValue")}</dd>
               </div>
             </dl>
           </div>
@@ -140,12 +136,11 @@ export default function HomePage() {
               VANTA MOTO
             </span>
             <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/45">
-              Casablanca
+              {t("footer.city")}
             </span>
           </div>
           <p className="max-w-md text-[11px] leading-relaxed text-white/45">
-            Concept showroom. VANTA is a fictional marque; models, prices and helmet
-            certifications are indicative. Every photograph is staged concept imagery.
+            {t("footer.disclaimer")}
           </p>
           <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-white/40">© 2026</p>
         </div>

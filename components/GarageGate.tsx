@@ -55,7 +55,7 @@ export default function GarageGate() {
         <div className="absolute inset-x-0 bottom-0 top-[12%] sm:top-[8%]">
           <Image
             src={flagship}
-            alt="VANTA 890 R in the Casablanca showroom"
+            alt={t("gate.alt")}
             fill
             priority
             sizes="100vw"

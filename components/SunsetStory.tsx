@@ -5,9 +5,9 @@ import Typewriter from "./Typewriter";
 import { useLocale } from "@/lib/i18n";
 
 const CHAPTERS = [
-  { index: "01", eyebrow: "18:40 · Boulevard de la Corniche", title: "sunset.c1", body: "sunset.c1b" },
-  { index: "02", eyebrow: "20:10 · The road to El Jadida", title: "sunset.c2", body: "sunset.c2b" },
-  { index: "03", eyebrow: "22:30 · Back in the city", title: "sunset.c3", body: "sunset.c3b" },
+  { index: "01", eyebrow: "sunset.ch1", title: "sunset.c1", body: "sunset.c1b" },
+  { index: "02", eyebrow: "sunset.ch2", title: "sunset.c2", body: "sunset.c2b" },
+  { index: "03", eyebrow: "sunset.ch3", title: "sunset.c3", body: "sunset.c3b" },
 ] as const;
 
 export default function SunsetStory() {
@@ -28,11 +28,7 @@ export default function SunsetStory() {
               </span>
               <Typewriter
                 className="text-white/80"
-                phrases={[
-                  "Traffic thins at 18:40.",
-                  "The coast road empties.",
-                  "The Atlantic turns copper.",
-                ]}
+                phrases={[t("sunset.tip1"), t("sunset.tip2"), t("sunset.tip3")]}
               />
             </p>
           </div>
@@ -48,7 +44,7 @@ export default function SunsetStory() {
             {CHAPTERS.map((chapter) => (
               <article key={chapter.index} data-reveal className="border-t border-white/10 pt-6">
                 <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#fb923c]">
-                  {chapter.index} / {chapter.eyebrow}
+                  {chapter.index} / {t(chapter.eyebrow)}
                 </p>
                 <h3 data-reveal className="type-display-sm mt-4 text-white">
                   {t(chapter.title)}

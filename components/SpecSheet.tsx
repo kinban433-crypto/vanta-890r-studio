@@ -28,7 +28,7 @@ export default function SpecSheet({ groups }: { groups: SpecGroup[] }) {
       </div>
 
       <nav
-        aria-label="Technical sheet sections"
+        aria-label={t("specs.nav")}
         className="glass sticky top-14 z-30 -mx-6 mt-8 rounded-none border-x-0 px-0 sm:-mx-10"
       >
         <div className="flex items-center gap-1 overflow-x-auto px-5 py-2 sm:px-9">
