@@ -9,8 +9,11 @@ import FireButton from "./FireButton";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useLocale } from "@/lib/i18n";
 
-const HERO_SRC_4K = "/video/casablanca-sunset.mp4";
-const HERO_SRC_1080 = "/video/casablanca-sunset-1080p.mp4";
+// Filenames carry a short content hash: /video/* is cached immutable for a year, so new
+// footage gets a new hash, a new URL and a guaranteed fresh download.
+const HERO_POSTER = "/video/casablanca-sunset-poster-c8f64810.jpg";
+const HERO_SRC_4K = "/video/casablanca-sunset-4k-10386ff9.mp4";
+const HERO_SRC_1080 = "/video/casablanca-sunset-1080p-fa814652.mp4";
 
 /** Wide viewports get the 4K master; narrow screens stream the 5 MB 1080p cut. */
 const WIDE_VIEWPORT = "(min-width: 1024px)";
@@ -73,7 +76,7 @@ export default function HeroVideo() {
         <video
           className="h-full w-full object-cover"
           src={src}
-          poster="/video/casablanca-sunset-poster.jpg"
+          poster={HERO_POSTER}
           autoPlay
           muted
           loop

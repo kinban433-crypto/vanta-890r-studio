@@ -66,9 +66,9 @@ scrubbed `ScrollTrigger`s, skipped entirely under `prefers-reduced-motion`.
 
 ```
 public/video/
-├── casablanca-sunset.mp4          # 4K UHD 3840×2160, 20 s, ~24 MB, Pexels free licence
-├── casablanca-sunset-1080p.mp4    # 1920×1080, 20 s, ~5 MB — narrow screens
-└── casablanca-sunset-poster.jpg   # 2560 px first paint + reduced-data fallback
+├── casablanca-sunset-4k-10386ff9.mp4      # 4K UHD 3840×2160, 20 s, ~24 MB, Pexels licence
+├── casablanca-sunset-1080p-fa814652.mp4   # 1920×1080, 20 s, ~5 MB — narrow screens
+└── casablanca-sunset-poster-c8f64810.jpg  # 2560 px first paint + reduced-data fallback
 ```
 
 `HeroVideo.tsx` picks the file on mount from `(min-width: 1024px)`: wide viewports get the
@@ -76,10 +76,12 @@ public/video/
 24 MB hero. The poster renders immediately and stays up until that choice is applied.
 
 `next.config.ts` sends `/video/:path*` with `Cache-Control: public, max-age=31536000,
-immutable`, so the film is fetched once per browser and never re-validated. Because of that,
-swapping the footage means giving the new files different names (then update `HERO_SRC_4K` /
-`HERO_SRC_1080` and the `poster` in `HeroVideo.tsx`) — the same name would keep serving the
-old bytes to returning visitors. Keep both H.264 so mobile decoders stay
+immutable`, so the film is fetched once per browser and never re-validated. Each filename
+therefore ends in a short hash of its own bytes (`sha256sum public/video/*`, first 8 hex
+characters). To swap the footage: re-encode, rename the file with its new hash, and update
+`HERO_SRC_4K` / `HERO_SRC_1080` / `HERO_POSTER` in `HeroVideo.tsx`. A new hash means a new
+URL, so returning visitors download the new film instead of the cached old one — never reuse
+an existing hashed name for different content. Keep both H.264 so mobile decoders stay
 happy; the parallax crop is why the desktop cut stays 4K.
 
 ## Smooth scrolling and scroll craft
