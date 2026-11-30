@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import MotorcycleDetail from "@/components/MotorcycleDetail";
 import { MOTORCYCLES } from "@/lib/catalogue";
+import { bikeMetadata } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -18,10 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const bike = MOTORCYCLES.find((model) => model.slug === slug);
   if (!bike) return { title: "Model not found — VANTA Moto" };
 
-  return {
-    title: `${bike.name} — VANTA Moto`,
-    description: bike.blurb,
-  };
+  return bikeMetadata("en", bike);
 }
 
 export default async function MotorcyclePage({ params }: PageProps) {

@@ -14,6 +14,7 @@ import {
 } from "@/lib/catalogue";
 import { SEGMENT_LABELS, localizeBike } from "@/lib/catalogue-copy";
 import { useLocale } from "@/lib/i18n";
+import { localizedPath } from "@/lib/locale-path";
 import ProductViewer from "./ProductViewer";
 
 type Filter = SegmentKey | "all";
@@ -156,7 +157,7 @@ export default function Showroom() {
                         </p>
                       </div>
                       <Link
-                        href={`/motorcycles/${bike.slug}`}
+                        href={localizedPath(locale, `/motorcycles/${bike.slug}`)}
                         className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-full border border-white/20 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/75 transition hover:border-white/60 hover:text-white active:scale-[0.98]"
                       >
                         {t("showroom.view")}

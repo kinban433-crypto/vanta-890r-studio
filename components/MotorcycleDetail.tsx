@@ -8,6 +8,7 @@ import ScrollCraft from "@/components/ScrollCraft";
 import { PRICE_NOTE, formatMAD, type Motorcycle } from "@/lib/catalogue";
 import { localizeBike } from "@/lib/catalogue-copy";
 import { useLocale } from "@/lib/i18n";
+import { localizedPath } from "@/lib/locale-path";
 
 /** Detail view for one catalogue machine; localized on the client. */
 export default function MotorcycleDetail({
@@ -21,6 +22,7 @@ export default function MotorcycleDetail({
 }) {
   const { locale, t } = useLocale();
   const copy = localizeBike(locale, bike);
+  const home = localizedPath(locale, "/");
 
   const specs = [
     { label: t("detail.displacement"), value: `${bike.cc} cc` },
@@ -36,7 +38,7 @@ export default function MotorcycleDetail({
 
       <header className="border-b border-white/10 bg-void/90 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-10">
-          <Link href="/" className="flex shrink-0 items-baseline gap-2.5">
+          <Link href={home} className="flex shrink-0 items-baseline gap-2.5">
             <span className="font-display text-sm font-semibold tracking-[0.22em] text-white">
               VANTA
             </span>
@@ -49,14 +51,14 @@ export default function MotorcycleDetail({
             aria-label={t("nav.showroom")}
             className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.14em] text-white/60 sm:gap-8 sm:text-[10px] sm:tracking-[0.22em]"
           >
-            <Link href="/#motorcycles" className="whitespace-nowrap transition hover:text-white">
+            <Link href={`${home}#motorcycles`} className="whitespace-nowrap transition hover:text-white">
               {t("nav.motorcycles")}
             </Link>
-            <Link href="/#helmets" className="whitespace-nowrap transition hover:text-white">
+            <Link href={`${home}#helmets`} className="whitespace-nowrap transition hover:text-white">
               {t("nav.helmets")}
             </Link>
             <Link
-              href="/#visit"
+              href={`${home}#visit`}
               className="whitespace-nowrap rounded-full border border-white/20 px-2.5 py-1.5 text-white/80 transition hover:border-white/60 hover:text-white sm:px-3.5"
             >
               {t("nav.visit")}
@@ -68,7 +70,7 @@ export default function MotorcycleDetail({
       <main className="flex-1">
         <div className="mx-auto max-w-6xl px-6 py-10 sm:px-10 sm:py-14">
           <Link
-            href="/#motorcycles"
+            href={`${home}#motorcycles`}
             className="glass mb-7 inline-flex min-h-9 items-center gap-2 rounded-full px-4 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-white/70 transition hover:text-white"
           >
             <span aria-hidden>←</span>
@@ -79,7 +81,7 @@ export default function MotorcycleDetail({
             aria-label={t("nav.breadcrumb")}
             className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/40"
           >
-            <Link href="/#motorcycles" className="transition hover:text-white">
+            <Link href={`${home}#motorcycles`} className="transition hover:text-white">
               {t("nav.motorcycles")}
             </Link>
             <span aria-hidden className="mx-2 text-white/25">
@@ -139,9 +141,9 @@ export default function MotorcycleDetail({
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <FireButton href="/#visit" label={t("detail.claim")} note={t("detail.slots")} />
+                <FireButton href={`${home}#visit`} label={t("detail.claim")} note={t("detail.slots")} />
                 <Link
-                  href="/#motorcycles"
+                  href={`${home}#motorcycles`}
                   className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/20 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/75 transition hover:border-white/60 hover:text-white active:scale-[0.98]"
                 >
                   {t("detail.all")}
@@ -188,7 +190,7 @@ export default function MotorcycleDetail({
               {t("detail.roadNote")}
             </p>
             <Link
-              href={`/motorcycles/${nextBike.slug}`}
+              href={localizedPath(locale, `/motorcycles/${nextBike.slug}`)}
               className="group inline-flex items-center gap-3 self-start font-mono text-[10px] uppercase tracking-[0.2em] text-white/60 transition hover:text-white sm:self-auto"
             >
               {t("detail.next")} · {localizeBike(locale, nextBike).name}
