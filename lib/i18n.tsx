@@ -553,8 +553,10 @@ function readLocale(): Locale {
   return saved && (LOCALES as readonly string[]).includes(saved) ? (saved as Locale) : "en";
 }
 
+/** Mirrored into a cookie so the server can render the matching locale metadata. */
 function setStoredLocale(next: Locale) {
   window.localStorage.setItem(STORAGE_KEY, next);
+  document.cookie = `${STORAGE_KEY}=${next}; path=/; max-age=31536000; samesite=lax`;
   listeners.forEach((listener) => listener());
 }
 
